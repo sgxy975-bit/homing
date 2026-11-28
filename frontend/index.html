@@ -79,16 +79,17 @@
   .nav a.on{background:rgba(240,92,0,.16);color:var(--cream)}
   .nav a.on svg{color:var(--orange)}
   .nav .count{margin-left:auto;background:var(--orange);color:#fff;font-size:12px;font-weight:700;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
-  .netbox{margin-top:auto;border:1px solid var(--side-line);border-radius:12px;padding:12px;font-size:13px;color:rgba(248,243,231,.68);display:flex;flex-direction:column;gap:6px}
+  .netbox{border:1px solid var(--side-line);border-radius:12px;padding:12px;font-size:13px;color:rgba(248,243,231,.68);display:flex;flex-direction:column;gap:6px}
   .netbox b{color:var(--cream);font-weight:600}
   .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3BC37A;box-shadow:0 0 0 3px rgba(59,195,122,.2);margin-right:6px;vertical-align:1px}
   .back{background:none;border:0;color:rgba(248,243,231,.55);font-size:13px;text-align:left;padding:0 4px}
   .back:hover{color:var(--cream)}
 
   main{min-width:0}
-  .topbar{position:sticky;top:0;z-index:15;background:rgba(244,241,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar{position:sticky;top:0;z-index:15;background:rgba(244,241,234,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .topbar .in{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 36px;max-width:1240px}
   .topbar h2{margin:0;font-size:18px;font-weight:600;margin-right:auto}
+  .page>section{scroll-margin-top:228px}
   .page{padding:28px 36px 80px;max-width:1240px;display:flex;flex-direction:column;gap:40px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:20px}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
@@ -185,24 +186,58 @@
   footer{padding:0 36px 40px;max-width:1240px;font-size:13px;color:var(--ink-3)}
 
 
-  /* fuel */
-  .tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .tank{padding:24px 26px;display:flex;flex-direction:column;gap:14px}
-  .tank-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .tank-top b{display:block;font-size:17px;font-weight:600}
-  .tank-top span{font-size:14px;color:var(--ink-3)}
-  .tank .big{font-family:var(--display);font-size:clamp(40px,4.4vw,56px);line-height:.95;letter-spacing:.5px}
-  .tank .big small{font-family:var(--font);font-size:15px;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+  /* top up (one balance, shown as days) */
+  .tu{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow:hidden}
+  .tu-l{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+  .tu-r{padding:26px 28px;background:var(--surface-2);border-left:1px solid var(--line-2);display:flex;flex-direction:column;gap:14px}
+  .tu .big{font-family:var(--display);font-size:clamp(48px,6vw,72px);line-height:.9;letter-spacing:.5px}
+  .tu .big small{font-family:var(--font);font-size:16px;font-weight:600;color:var(--ink-3);margin-left:8px;letter-spacing:0}
+  .tu.low .big{color:var(--orange-ink)}
   .gauge{height:12px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
   .gauge>i{display:block;height:100%;border-radius:999px;background:var(--green);transition:width .6s ease,background .3s}
-  .tank.low .gauge>i{background:var(--orange)}
-  .tank.low .big{color:var(--orange-ink)}
-  .tank-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-2)}
-  .fuel-note{margin-top:12px;font-size:14px;color:var(--ink-3)}
-  .amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .amts button{min-height:46px;border-radius:999px;border:1px solid rgba(248,243,231,.25);background:transparent;color:var(--cream);font-weight:600;font-size:15px}
-  .amts button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-  @media (max-width:820px){.tanks{grid-template-columns:1fr}}
+  .tu.low .gauge>i{background:var(--orange)}
+  .tu-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-2)}
+  details.split{font-size:14px;color:var(--ink-2)}
+  details.split summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  details.split .kv{margin-top:10px;font-size:14px}
+  .plans{display:flex;flex-direction:column;gap:8px}
+  .plans button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;border-radius:16px;border:1px solid rgba(248,243,231,.25);background:transparent;color:var(--cream);font-weight:600;font-size:15.5px;padding:0 18px;text-align:left}
+  .plans button small{display:block;font-weight:400;font-size:13px;color:rgba(248,243,231,.6)}
+  .plans button em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#FF9A5C;margin-left:8px}
+  .plans button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .plans button[aria-pressed="true"] small{color:var(--ink-3)}
+  .plans button[aria-pressed="true"] em{color:var(--orange-ink)}
+  .dbody .switch{color:var(--cream);text-transform:none;letter-spacing:0;font-size:15px;font-weight:500;flex-direction:row}
+  .dbody .switch input{min-height:0;padding:0;border:0;width:40px;height:23px;background:rgba(248,243,231,.25)}
+  .dbody .switch input:checked{background:var(--green)}
+  .concept{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);vertical-align:middle;margin-left:8px}
+  .drawer .concept{background:rgba(248,243,231,.12);color:#9DB4F0;margin:0}
+  .copy{display:flex;gap:8px;align-items:center}
+  .copy code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+
+  /* timeline: follows the section you are on; each step names the contract call that feeds it */
+  .tl{border-top:1px solid var(--line);padding:12px 36px 14px;max-width:1240px}
+  .tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .tl-head b{font-size:14px;font-weight:600}
+  .tl-head span{font-size:13px;color:var(--ink-3)}
+  .tl-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);overflow-x:auto}
+  .tl-step{position:relative;padding-right:10px;min-width:0}
+  .tl-step::before,.tl-step .fill{content:"";position:absolute;left:17px;right:0;top:7px;height:3px;border-radius:3px;background:var(--line)}
+  .tl-step .fill{right:auto;background:var(--accent);transition:width 1s linear}
+  .tl-step:last-child::before,.tl-step:last-child .fill{display:none}
+  .tl-dot{position:relative;z-index:1;width:17px;height:17px;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
+  .tl-step.done .tl-dot{background:var(--accent);border-color:var(--accent)}
+  .tl-step.now .tl-dot{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .tl-step .t{display:block;margin-top:7px;font-size:13.5px;font-weight:600;line-height:1.25}
+  .tl-step .w{display:block;font-size:12.5px;color:var(--ink-3)}
+  .tl-step.now .w{color:var(--accent);font-weight:600}
+  .tl-step a.api{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:11px;color:var(--ink-3);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--surface)}
+  .tl-step a.api:hover{color:var(--orange-ink);border-color:var(--orange-line)}
+  .side-links{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+  .side-links a{font-size:13.5px;color:rgba(248,243,231,.6);text-decoration:none;padding:6px 12px;border-radius:8px}
+  .side-links a:hover{color:var(--cream);background:rgba(248,243,231,.06)}
+  @media (max-width:980px){.tu{grid-template-columns:1fr}.tu-r{border-left:0;border-top:1px solid var(--line-2)}}
+  @media (max-width:820px){.tl{padding-left:18px;padding-right:18px}.side-links{display:none}}
 
   /* drawer */
   .scrim{position:fixed;inset:0;background:rgba(28,28,30,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
@@ -238,7 +273,10 @@
   }
   @media (max-width:820px){
     .splash-top,.splash-main{padding-left:24px;padding-right:24px}
-    .shell{grid-template-columns:1fr}
+    .shell{grid-template-columns:minmax(0,1fr)}
+    .topbar .in{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+    .topbar h2{width:100%}
+    .page>section{scroll-margin-top:300px}
     aside.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 16px;gap:12px}
     .nav{flex-direction:row;overflow-x:auto;width:100%}
     .nav a{white-space:nowrap}
@@ -288,17 +326,19 @@
     <a class="logo" href="#" id="to-splash" aria-label="Back to start"><svg style="color:var(--orange)"><use href="#i-home"/></svg>HOMING</a>
     <nav class="nav" aria-label="Sections">
       <a href="#overview" class="on"><svg><use href="#i-grid"/></svg>Overview</a>
-      <a href="#going-quiet"><svg><use href="#i-clock"/></svg>Going quiet<span class="count" id="nav-count"></span></a>
-      <a href="#wallets"><svg><use href="#i-wallet"/></svg>My wallets</a>
-      <a href="#inheritance"><svg><use href="#i-users"/></svg>Inheritance</a>
-      <a href="#fuel"><svg><use href="#i-fuel"/></svg>Fuel<span class="count" id="fuel-dot" hidden>!</span></a>
-      <a href="#activity"><svg><use href="#i-list"/></svg>Activity</a>
-      <a href="#how"><svg><use href="#i-chain"/></svg>How it works</a>
+      <a href="#at-risk"><svg><use href="#i-clock"/></svg>At Risk Wallets<span class="count" id="nav-count"></span></a>
+      <a href="#wallets"><svg><use href="#i-wallet"/></svg>My Wallets</a>
+      <a href="#heirs"><svg><use href="#i-users"/></svg>Heirs</a>
+      <a href="#top-up"><svg><use href="#i-fuel"/></svg>Top Up<span class="count" id="fuel-dot" hidden>!</span></a>
     </nav>
+    <div class="side-links">
+      <a href="#history">History</a>
+      <a href="#proof">Proof</a>
+    </div>
     <div class="netbox">
-      <div><span class="live"></span><b>Reactive Lasna</b> · watching</div>
-      <div>Ethereum Sepolia · Base Sepolia</div>
-      <div>Testnet only · demo data</div>
+      <div><span class="live"></span><b id="nb-watch">Watching 4 wallets</b></div>
+      <div>Ethereum · Base</div>
+      <div>Test version · sample balances</div>
     </div>
   </aside>
 
@@ -307,23 +347,27 @@
       <h2 id="crumb">Overview</h2>
       <button class="btn btn-line btn-sm" id="connect" type="button"><svg><use href="#i-wallet"/></svg><span>Connect wallet</span></button>
       <button class="btn btn-orange btn-sm" type="button" data-open><svg><use href="#i-plus"/></svg>Add wallet</button>
+    </div>
+    <div class="tl" id="tl" aria-live="polite">
+      <div class="tl-head"><b id="tl-title">Timeline</b><span id="tl-sub"></span></div>
+      <div class="tl-track" id="tl-track"></div>
     </div></div>
 
     <div class="page">
       <section id="overview" class="card kpis" aria-label="Summary">
-        <div class="kpi"><div class="v" id="k-value">0<small>HMT</small></div><div class="l">Watched by Homing</div></div>
-        <div class="kpi"><div class="v" id="k-wallets">0</div><div class="l">Wallets · 2 chains</div></div>
-        <div class="kpi hot"><div class="v" id="k-quiet">0</div><div class="l">Going quiet</div></div>
-        <div class="kpi"><div class="v" id="k-home">0<small>HMT</small></div><div class="l">Brought home</div></div>
+        <div class="kpi"><div class="v" id="k-value">0<small>HMT</small></div><div class="l">Protected</div></div>
+        <div class="kpi"><div class="v" id="k-wallets">0</div><div class="l">Wallets</div></div>
+        <div class="kpi hot"><div class="v" id="k-quiet">0</div><div class="l">At risk</div></div>
+        <div class="kpi"><div class="v" id="k-days">0<small>days</small></div><div class="l">Protection left</div></div>
       </section>
 
-      <section id="going-quiet">
-        <div class="sec-head"><div><h3>Going quiet</h3><p>When the timer hits zero, the tokens move to your main wallet. Any outgoing transfer resets it.</p></div></div>
+      <section id="at-risk">
+        <div class="sec-head"><div><h3>At Risk Wallets</h3><p>Unused too long. Do nothing and the tokens go to your main wallet. Any transfer from the wallet stops it.</p></div></div>
         <div class="dlist" id="dlist"></div>
       </section>
 
       <section id="wallets">
-        <div class="sec-head"><div><h3>My wallets</h3><p>Each wallet signs its own registration, so nobody can add a wallet that isn't theirs.</p></div>
+        <div class="sec-head"><div><h3>My Wallets</h3><p>Every wallet signs for itself, so nobody can add a wallet that isn't yours.</p></div>
           <button class="btn btn-line btn-sm" type="button" data-open><svg><use href="#i-plus"/></svg>Add wallet</button></div>
         <div class="card">
           <div class="tbar" id="wfilters" role="group" aria-label="Filter wallets"></div>
@@ -334,18 +378,18 @@
         </div>
       </section>
 
-      <section id="inheritance">
-        <div class="sec-head"><div><h3>Inheritance</h3><p>If <b>every</b> wallet stays silent, your heir can claim. Until then, nobody can, including us.</p></div></div>
+      <section id="heirs">
+        <div class="sec-head"><div><h3>Heirs</h3><p>Only if <b>every</b> wallet stays unused can your heir claim. Until then nobody can, us included.</p></div></div>
         <div class="card inh">
           <div class="inh-l">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-              <div><div style="font-weight:600;font-size:17px">Heir can claim in</div><div class="note">Demo: 10 minutes of total silence. Real life: e.g. 3 years.</div></div>
+              <div><div style="font-weight:600;font-size:17px">Heir can claim in</div><div class="note">Demo: 10 minutes with no activity. Real use: e.g. 3 years.</div></div>
               <span class="pill p-inh" id="inh-pill">Waiting</span>
             </div>
             <div class="clock" id="inh-clock">10:00</div>
             <div class="bar"><i id="inh-bar" style="width:0%"></i></div>
             <div class="acts">
-              <button class="btn btn-ink btn-sm" type="button" id="simulate">Simulate 10 min of silence</button>
+              <button class="btn btn-ink btn-sm" type="button" id="simulate">Skip ahead 10 min</button>
               <button class="btn btn-ghost btn-sm" type="button" id="restart" hidden>Restart demo</button>
             </div>
           </div>
@@ -353,34 +397,50 @@
             <div class="kv">
               <div><span>Heir</span><b class="mono">0xd7D5…d56c</b></div>
               <div><span>Would receive today</span><b id="inh-amt">0 HMT</b></div>
-              <div><span>Changing the heir</span><b>waits 10 min, cancellable</b></div>
+              <div><span>Changing the heir</span><b>takes 10 min, can be cancelled</b></div>
             </div>
             <label class="switch">Include cold wallets<input type="checkbox" id="cold-opt" checked></label>
           </div>
         </div>
       </section>
 
-      <section id="fuel">
-        <div class="sec-head"><div><h3>Fuel</h3><p>Homing runs on two small tanks. If one runs dry, Homing pauses. Your tokens stay safe either way.</p></div></div>
-        <div class="tanks">
-          <div class="card tank" id="tank-r">
-            <div class="tank-top"><div><b>Watcher fuel</b><span>Pays Reactive Network to watch and run the timer</span></div><span class="pill p-active" id="r-pill">OK</span></div>
-            <div class="big" id="r-bal">0<small>lREACT</small></div>
-            <div class="gauge"><i id="r-gauge"></i></div>
-            <div class="tank-foot"><span id="r-left">—</span><button class="btn btn-orange btn-sm" type="button" data-topup="r">Top up</button></div>
+      <section id="top-up">
+        <div class="sec-head"><div><h3>Top Up <span class="concept">Concept · coming soon</span></h3><p>Homing needs a small balance to keep watching. Top up by the year. It can never touch your tokens. Plans, prices and auto top-up are our design for what comes next; numbers here are illustrative.</p></div></div>
+        <div class="card tu" id="tu">
+          <div class="tu-l">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+              <div><div style="font-weight:600;font-size:17px">Protection left</div><div class="note" id="tu-until">Protected until —</div></div>
+              <span class="pill p-active" id="tu-pill">OK</span>
+            </div>
+            <div class="big" id="tu-days">0<small>days</small></div>
+            <div class="gauge"><i id="tu-gauge"></i></div>
+            <div class="tu-foot"><span id="tu-msg">—</span><button class="btn btn-orange" type="button" data-topup>Top up</button></div>
           </div>
-          <div class="card tank" id="tank-v">
-            <div class="tank-top"><div><b>Delivery fuel</b><span>Pays Sepolia gas when the vault moves tokens home</span></div><span class="pill p-active" id="v-pill">OK</span></div>
-            <div class="big" id="v-bal">0<small>ETH</small></div>
-            <div class="gauge"><i id="v-gauge"></i></div>
-            <div class="tank-foot"><span id="v-left">—</span><button class="btn btn-orange btn-sm" type="button" data-topup="v">Top up</button></div>
+          <div class="tu-r">
+            <div class="kv">
+              <div><span>Auto top-up</span><b id="tu-auto">Off</b></div>
+              <div><span>Reminders</span><b>30 days · 7 days · 1 day</b></div>
+              <div><span>Last top-up</span><b id="tu-last">—</b></div>
+            </div>
+            <details class="split">
+              <summary>Where the money goes</summary>
+              <div class="kv">
+                <div><span>Watching your wallets</span><b id="tu-r">—</b></div>
+                <div><span>Moving tokens home</span><b id="tu-v">—</b></div>
+                <div><span>Your tokens</span><b>never touched</b></div>
+              </div>
+            </details>
+            <div>
+              <div style="font-weight:600;font-size:15px;margin-bottom:6px">Let family top up</div>
+              <div class="copy"><code id="tu-link">homing.app/top-up/0xd1a3…0A99</code><button class="btn btn-line btn-sm" type="button" id="tu-copy">Copy</button></div>
+              <p class="note" style="margin:6px 0 0">Anyone with this link can add balance. It gives them no access to your wallets.</p>
+            </div>
           </div>
         </div>
-        <p class="fuel-note">Topping up is a plain transfer to the contract. Homing can only spend it on running costs, never on your tokens. Testnet tokens are free from the faucet.</p>
       </section>
 
-      <section id="activity">
-        <div class="sec-head"><div><h3>Activity</h3><p>Orange hashes are real testnet transactions. Click to check them yourself.</p></div></div>
+      <section id="history">
+        <div class="sec-head"><div><h3>History</h3><p>Orange links are real test transactions. Click to check them yourself.</p></div></div>
         <div class="card">
           <div class="tscroll"><table>
             <thead><tr><th style="width:80px">Time</th><th>Event</th><th>Detail</th><th>Transaction</th></tr></thead>
@@ -389,23 +449,23 @@
         </div>
       </section>
 
-      <section id="how">
-        <div class="sec-head"><div><h3>How it works</h3><p>Three contracts. No server, no bot, no custody.</p></div></div>
+      <section id="proof">
+        <div class="sec-head"><div><h3>Proof</h3><p>We never hold your keys or your tokens. Every rule is public and you can check it.</p></div></div>
         <div class="card">
           <div class="how">
-            <div class="node"><span class="n">01</span><h4>Register</h4><p>Each wallet signs “I belong to this owner” in the registry on Sepolia.</p><a href="https://sepolia.etherscan.io/address/0xEaFFd84aFEF8EE1fCcA7e066d166BD5Dd7B6B7d6" target="_blank" rel="noopener">WalletRegistry 0xEaFF…B7d6 ↗</a></div>
-            <div class="node"><span class="n">02</span><h4>Watch</h4><p>A Reactive contract on Lasna sees every transfer on both chains and runs the timer.</p><a href="https://lasna.reactscan.net/address/0x80c1346fcc786077BBef753d560594803fBc8fa7" target="_blank" rel="noopener">HomingReactive 0x80c1…8fa7 ↗</a></div>
-            <div class="node"><span class="n">03</span><h4>Bring home</h4><p>The vault double-checks the timer, then moves tokens to your main wallet. It never holds them.</p><a href="https://sepolia.etherscan.io/address/0xCCDb1aBC0B06e40Ec0162616491c9Ce74488f6d4" target="_blank" rel="noopener">Vault 0xCCDb…f6d4 ↗</a></div>
+            <div class="node"><span class="n">01</span><h4>Sign up each wallet</h4><p>Each wallet signs “I belong to this owner”. Nobody can add a wallet that isn't theirs.</p><a href="https://sepolia.etherscan.io/address/0xEaFFd84aFEF8EE1fCcA7e066d166BD5Dd7B6B7d6" target="_blank" rel="noopener">Wallet list 0xEaFF…B7d6 ↗</a></div>
+            <div class="node"><span class="n">02</span><h4>Watch every transfer</h4><p>Homing sees each transfer on Ethereum and Base and keeps the timers.</p><a href="https://lasna.reactscan.net/address/0x80c1346fcc786077BBef753d560594803fBc8fa7" target="_blank" rel="noopener">Watcher 0x80c1…8fa7 ↗</a></div>
+            <div class="node"><span class="n">03</span><h4>Check twice, then move</h4><p>The vault checks the timer again, then moves tokens to your main wallet. It never holds them.</p><a href="https://sepolia.etherscan.io/address/0xCCDb1aBC0B06e40Ec0162616491c9Ce74488f6d4" target="_blank" rel="noopener">Vault 0xCCDb…f6d4 ↗</a></div>
           </div>
           <div class="proofs">
             <a href="https://sepolia.etherscan.io/tx/0xc7c86e6dd0e4ff604e7d2465db54c069353124bad027e474728a04a45f61f81c" target="_blank" rel="noopener">A forgotten wallet came home: 100 HMT <span>0xc7c8…f81c ↗</span></a>
-            <a href="https://sepolia.etherscan.io/tx/0x177fc329a9f3eaa53092036de5c5f8182d16c9e9378a73303358ca71e45132af" target="_blank" rel="noopener">An heir claimed after total silence: 70 HMT <span>0x177f…32af ↗</span></a>
+            <a href="https://sepolia.etherscan.io/tx/0x177fc329a9f3eaa53092036de5c5f8182d16c9e9378a73303358ca71e45132af" target="_blank" rel="noopener">An heir claimed after every wallet went unused: 70 HMT <span>0x177f…32af ↗</span></a>
             <a href="https://github.com/sgxy975-bit/homing" target="_blank" rel="noopener">Open-source code · 44 tests passing <span>GitHub ↗</span></a>
           </div>
         </div>
       </section>
     </div>
-    <footer>Homing · Reactive Omni Buildathon 2026 · Track 2 · Testnet only. Balances are demo data unless linked to a transaction. Not financial or legal advice.</footer>
+    <footer>Homing · Reactive Omni Buildathon 2026 · Track 2 · Test version. Balances are sample data unless linked to a transaction. Not financial or legal advice, and not a legal will.</footer>
   </main>
 </div>
 
@@ -420,10 +480,10 @@
       <div class="seg" id="f-tag" style="margin-top:8px">
         <button type="button" data-v="Main" aria-pressed="false">Main</button>
         <button type="button" data-v="Cold" aria-pressed="false">Cold</button>
-        <button type="button" data-v="Sweepable" aria-pressed="true">Sweepable</button>
+        <button type="button" data-v="Sweepable" aria-pressed="true">Auto-return</button>
       </div>
     </fieldset>
-    <label id="f-idle-wrap">Bring home if quiet for
+    <label id="f-idle-wrap">Return tokens if unused for
       <select id="f-idle"><option value="240">4 minutes (demo)</option><option value="15552000">6 months</option><option value="31536000">1 year</option></select>
     </label>
     <div class="explain" id="f-explain"></div>
@@ -436,12 +496,15 @@
 <form class="drawer" id="fdrawer" aria-hidden="true" aria-labelledby="fd-h">
   <div class="dhead"><h3 id="fd-h">Top up</h3><button class="x" type="button" data-fclose aria-label="Close"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
   <div class="dbody">
-    <div class="explain" id="fd-what"></div>
-    <fieldset><legend>Amount</legend><div class="amts" id="fd-amts" style="margin-top:8px"></div></fieldset>
-    <div class="explain" id="fd-sum"></div>
-    <p class="note" style="color:rgba(248,243,231,.5);margin:0" id="fd-how"></p>
+    <span class="concept">Concept · coming soon</span>
+    <fieldset><legend>1 · How long</legend><div class="plans" id="fd-plans" style="margin-top:8px"></div></fieldset>
+    <fieldset><legend>2 · Where it goes</legend><div class="explain" id="fd-split" style="margin-top:8px"></div></fieldset>
+    <fieldset><legend>3 · Never run out</legend>
+      <label class="switch" style="margin-top:8px">Top up again by itself, up to this amount a year<input type="checkbox" id="fd-auto"></label>
+    </fieldset>
+    <p class="note" style="color:rgba(248,243,231,.55);margin:0">Today the two balances are topped up separately on each network; one signature is the plan. This money only pays Homing's running costs. It can never move your tokens.</p>
   </div>
-  <div class="dfoot"><button class="btn btn-orange" type="submit">Sign &amp; top up</button></div>
+  <div class="dfoot"><button class="btn btn-orange" type="submit" id="fd-go">4 · Sign &amp; top up</button></div>
 </form>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -464,9 +527,9 @@ const seed = () => [
   { addr: '0xC01d…88e3', name: 'Cold storage',       tag: 'Cold',      wait: 0,   lastSeen: now() - 86400, bal: 500 },
 ];
 const seedLog = () => [
-  { t: '13:34', c: 'var(--blue)',   ev: 'Brought home', text: '100 HMT moved to the main wallet', tx: '0xc7c8…f81c', href: 'https://sepolia.etherscan.io/tx/0xc7c86e6dd0e4ff604e7d2465db54c069353124bad027e474728a04a45f61f81c' },
-  { t: '13:32', c: 'var(--green)',  ev: 'Activity',     text: 'Main wallet sent a transfer, timer reset', tx: '0x5df9…bb0a', href: 'https://sepolia.etherscan.io/tx/0x5df95bf1bcae5d900885b926a79428f6177fa2a7d7c7043467a27efb4cc2bb0a' },
-  { t: '13:20', c: 'var(--plum)',   ev: 'Heir claimed', text: '70 HMT (main 20 + cold 50) after total silence', tx: '0x177f…32af', href: 'https://sepolia.etherscan.io/tx/0x177fc329a9f3eaa53092036de5c5f8182d16c9e9378a73303358ca71e45132af' },
+  { t: '13:34', c: 'var(--blue)',   ev: 'Returned', text: '100 HMT moved to the main wallet', tx: '0xc7c8…f81c', href: 'https://sepolia.etherscan.io/tx/0xc7c86e6dd0e4ff604e7d2465db54c069353124bad027e474728a04a45f61f81c' },
+  { t: '13:32', c: 'var(--green)',  ev: 'Activity',     text: 'Main wallet sent a transfer, clock reset', tx: '0x5df9…bb0a', href: 'https://sepolia.etherscan.io/tx/0x5df95bf1bcae5d900885b926a79428f6177fa2a7d7c7043467a27efb4cc2bb0a' },
+  { t: '13:20', c: 'var(--plum)',   ev: 'Heir claimed', text: '70 HMT (main 20 + cold 50) after every wallet went unused', tx: '0x177f…32af', href: 'https://sepolia.etherscan.io/tx/0x177fc329a9f3eaa53092036de5c5f8182d16c9e9378a73303358ca71e45132af' },
 ];
 let wallets = seed(), log = seedLog(), inherited = null, wFilter = 'all';
 const prev = new Map();
@@ -484,7 +547,8 @@ function stage(w) {
   if (idle < w.wait / 2) return 'active';
   return idle < w.wait ? 'warn' : 'grace';
 }
-const PILL = { main: ['p-active', 'Active'], active: ['p-active', 'Active'], warn: ['p-warn', 'Going quiet'], grace: ['p-grace', 'Last chance'], home: ['p-home', '✓ Home'], cold: ['p-cold', 'Protected'], inherited: ['p-inh', 'Inherited'] };
+const PILL = { main: ['p-active', 'Active'], active: ['p-active', 'Active'], warn: ['p-warn', 'At risk'], grace: ['p-grace', 'Last chance'], home: ['p-home', '✓ Returned'], cold: ['p-cold', 'Protected'], inherited: ['p-inh', 'Inherited'] };
+const TAGL = { Main: 'Main', Cold: 'Cold', Sweepable: 'Auto-return' };
 const quiet = (w) => !inherited && ['warn', 'grace'].includes(stage(w));
 const left = (w) => w.wait + GRACE - (now() - w.lastSeen);
 const coldIn = () => $('cold-opt').checked;
@@ -496,7 +560,7 @@ function renderKpis() {
   $('k-value').innerHTML = wallets.reduce((a, w) => a + (w.bal || 0), 0).toLocaleString() + '<small>HMT</small>';
   $('k-wallets').textContent = wallets.length;
   $('k-quiet').textContent = open;
-  $('k-home').innerHTML = wallets.reduce((a, w) => a + (w.returned || 0), 0).toLocaleString() + '<small>HMT</small>';
+  $('nb-watch').textContent = `Watching ${wallets.length} wallets`;
   const nc = $('nav-count'); nc.textContent = open; nc.hidden = !open;
 }
 
@@ -507,8 +571,8 @@ function renderQuiet() {
     const msg = s === 'grace' ? `Last chance. At ${clock(left(w))}, ${w.bal} HMT goes to your main wallet.` : `If you do nothing, ${w.bal} HMT goes to your main wallet at ${clock(left(w))}.`;
     return `<article class="cd ${s}">
       <div class="cd-top">
-        <div><div class="cd-name">${esc(w.name)} <span class="tag">${w.tag}</span></div>
-          <div class="cd-meta"><span class="mono">${esc(w.addr)}</span> · last active ${ago(now() - w.lastSeen)} · holds ${w.bal} HMT</div></div>
+        <div><div class="cd-name">${esc(w.name)} <span class="tag">${TAGL[w.tag]}</span></div>
+          <div class="cd-meta"><span class="mono">${esc(w.addr)}</span> · last used ${ago(now() - w.lastSeen)} · holds ${w.bal} HMT</div></div>
         <div class="cd-right"><span class="pill ${PILL[s][0]}">${PILL[s][1]}</span><div class="clock" data-cd="${i}">${mmss(left(w))}</div></div>
       </div>
       <div class="bar"><i data-bar="${i}" style="width:${pct}%"></i></div>
@@ -517,12 +581,12 @@ function renderQuiet() {
         <button class="btn btn-ghost" type="button" data-act="cold" data-i="${i}">Never move it</button></div></div>
     </article>`;
   }).join('') : `<div class="card empty"><div class="ic"><svg width="20" height="20"><use href="#i-check"/></svg></div>
-     <div><b style="color:var(--ink);display:block">Nothing is going quiet</b>Every wallet is active, protected, or already home.</div></div>`;
+     <div><b style="color:var(--ink);display:block">No wallets at risk</b>Every wallet is in use, kept, or already home.</div></div>`;
 }
 
 function renderWallets() {
   const groups = { all: () => true, quiet, active: w => ['main', 'active'].includes(stage(w)), home: w => stage(w) === 'home', cold: w => stage(w) === 'cold' };
-  const F = [['all', 'All'], ['quiet', 'Going quiet'], ['active', 'Active'], ['home', 'Home'], ['cold', 'Cold']];
+  const F = [['all', 'All'], ['quiet', 'At risk'], ['active', 'Active'], ['home', 'Returned'], ['cold', 'Cold']];
   $('wfilters').innerHTML = F.map(([k, l]) => `<button class="filt" type="button" data-wf="${k}" aria-pressed="${wFilter === k}">${l}<span class="c">${wallets.filter(groups[k]).length}</span></button>`).join('');
   const rows = wallets.map((w, i) => ({ w, i })).filter(({ w }) => groups[wFilter](w));
   $('wbody').innerHTML = rows.length ? rows.map(({ w, i }) => {
@@ -530,11 +594,11 @@ function renderWallets() {
     let side = '';
     if (quiet(w)) side = `<b style="color:var(--orange-ink);font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.5px" data-cd="${i}">${mmss(left(w))}</b>`;
     else if (s === 'active') side = `<span class="muted">reminder in ${mmss(w.wait / 2 - (now() - w.lastSeen))}</span>`;
-    else if (s === 'main') side = '<span class="muted">receives returns</span>';
-    else if (s === 'home') side = `<span class="muted">${w.returned} HMT brought home</span>`;
+    else if (s === 'main') side = '<span class="muted">returned tokens land here</span>';
+    else if (s === 'home') side = `<span class="muted">${w.returned} HMT returned</span>`;
     else if (s === 'cold') side = '<span class="muted">never moved</span>';
     return `<tr><td class="wcell"><b>${esc(w.name)}</b><span class="mono">${esc(w.addr)}</span></td>
-      <td><span class="tag">${w.tag}</span></td><td class="r">${(w.bal || 0).toLocaleString()} <span class="muted">HMT</span></td>
+      <td><span class="tag">${TAGL[w.tag]}</span></td><td class="r">${(w.bal || 0).toLocaleString()} <span class="muted">HMT</span></td>
       <td class="muted">${ago(now() - w.lastSeen)}</td><td><span class="pill ${PILL[s][0]}">${PILL[s][1]}</span></td><td class="r">${side}</td></tr>`;
   }).join('') : `<tr><td colspan="6" class="muted" style="text-align:center;padding:26px">No wallets here.</td></tr>`;
 }
@@ -554,19 +618,19 @@ function renderLog() {
     <td>${e.href ? `<a class="tx mono" href="${e.href}" target="_blank" rel="noopener">${esc(e.tx)} ↗</a>` : `<span class="mono muted" title="Demo only">${esc(e.tx)} · demo</span>`}</td></tr>`).join('');
 }
 
-function renderAll() { renderKpis(); renderQuiet(); renderWallets(); renderInheritance(); renderLog(); if (typeof renderFuel === 'function') renderFuel(); }
+function renderAll() { renderKpis(); renderQuiet(); renderWallets(); renderInheritance(); renderLog(); if (typeof renderFuel === 'function') renderFuel(); if (typeof renderTimeline === 'function') renderTimeline(); }
 
 function tick() {
   let changed = false;
   if (!inherited) wallets.forEach((w, i) => {
     const s = stage(w);
-    if (prev.has(i) && prev.get(i) !== s) { changed = true; if (s === 'warn') addLog('var(--orange)', 'Reminder', `${w.name} is halfway to its limit`); }
+    if (prev.has(i) && prev.get(i) !== s) { changed = true; if (s === 'warn') addLog('var(--orange)', 'Reminder', `${w.name} is halfway to being returned`); }
     prev.set(i, s);
     if (w.tag === 'Sweepable' && w.bal && now() - w.lastSeen >= w.wait + GRACE) {
       const amt = w.bal; w.returned = (w.returned || 0) + amt; w.bal = 0;
       const m = wallets.find(x => x.tag === 'Main'); if (m) m.bal += amt;
-      if (typeof FUEL !== 'undefined') FUEL.v.bal = Math.max(0, FUEL.v.bal - FUEL.v.burn);
-      addLog('var(--blue)', 'Brought home', `${amt} HMT from ${w.name} to the main wallet`);
+      if (typeof FUEL !== 'undefined') FUEL.v.bal = Math.max(0, FUEL.v.bal - FUEL.v.perReturn);
+      addLog('var(--blue)', 'Returned', `${amt} HMT from ${w.name} to the main wallet`);
       toast(`${w.name} is home. ${amt} HMT returned.`); changed = true;
     }
   });
@@ -598,7 +662,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]');
   if (a) {
     const w = wallets[+a.dataset.i];
-    if (a.dataset.act === 'reset') { w.lastSeen = now(); addLog('var(--green)', 'Activity', `${w.name} sent a transfer, timer reset`); toast(`Timer reset. ${w.name} stays where it is.`); }
+    if (a.dataset.act === 'reset') { w.lastSeen = now(); addLog('var(--green)', 'Activity', `${w.name} is still in use, clock reset`); toast(`Clock reset. ${w.name} stays where it is.`); }
     if (a.dataset.act === 'cold') { w.tag = 'Cold'; addLog('var(--ink-2)', 'Set to Cold', `${w.name} will never be moved automatically`); toast(`${w.name} is now Cold.`); }
     return renderAll();
   }
@@ -612,7 +676,7 @@ $('simulate').addEventListener('click', () => {
   const amt = claimable();
   wallets.forEach(w => { if ((w.tag !== 'Cold' || coldIn()) && w.bal) { w.inh = true; w.bal = 0; } });
   inherited = amt;
-  addLog('var(--plum)', 'Heir claimed', `${amt.toLocaleString()} HMT after 10 min of total silence`);
+  addLog('var(--plum)', 'Heir claimed', `${amt.toLocaleString()} HMT after 10 min with no activity`);
   renderAll(); toast(`Inheritance complete. ${amt.toLocaleString()} HMT sent to the heir.`);
 });
 $('restart').addEventListener('click', () => { wallets = seed(); log = seedLog(); inherited = null; prev.clear(); renderAll(); toast('Demo restarted.'); });
@@ -632,9 +696,9 @@ function explain() {
   const tag = document.querySelector('#f-tag [aria-pressed="true"]').dataset.v;
   $('f-idle-wrap').style.display = tag === 'Sweepable' ? '' : 'none';
   $('f-explain').innerHTML = {
-    Sweepable: `If this wallet sends nothing for <b>${esc($('f-idle').selectedOptions[0].textContent)}</b>, you get a reminder halfway, then a 1-minute last chance. After that its tokens come home to your <b>main wallet</b>.`,
-    Main: `Your everyday wallet. Using it proves you're here. It's never moved, and returned tokens land here.`,
-    Cold: `Never moved automatically. Only passes to your heir if “Include cold wallets” is on.`
+    Sweepable: `If this wallet sends nothing for <b>${esc($('f-idle').selectedOptions[0].textContent)}</b>, you get a reminder halfway, then a 1-minute last chance. Then its tokens go to your <b>main wallet</b>.`,
+    Main: `Your everyday wallet. Using it shows you're still here. It's never moved, and returned tokens land here.`,
+    Cold: `Never moved by Homing. Only goes to your heir if “Include cold wallets” is on.`
   }[tag];
 }
 $('drawer').addEventListener('submit', (e) => {
@@ -645,77 +709,190 @@ $('drawer').addEventListener('submit', (e) => {
   const tag = document.querySelector('#f-tag [aria-pressed="true"]').dataset.v, short = raw.slice(0, 6) + '…' + raw.slice(-4);
   const name = $('f-label').value.trim() || 'Wallet ' + short;
   wallets.push({ addr: short, name, tag, wait: tag === 'Sweepable' ? +$('f-idle').value : 0, lastSeen: now(), bal: tag === 'Sweepable' ? 25 : 0 });
-  addLog('var(--ink-2)', 'Registered', `${name} added as ${tag.toLowerCase()}`);
+  addLog('var(--ink-2)', 'Registered', `${name} added as ${TAGL[tag].toLowerCase()}`);
   $('f-addr').value = ''; $('f-label').value = '';
   openDrawer(false); renderAll(); toast('Added. Homing is now watching ' + short + '.');
 });
 
 /* sidebar highlight */
 const links = [...document.querySelectorAll('.nav a')];
-const titles = { overview: 'Overview', 'going-quiet': 'Going quiet', wallets: 'My wallets', inheritance: 'Inheritance', fuel: 'Fuel', activity: 'Activity', how: 'How it works' };
+const titles = { overview: 'Overview', 'at-risk': 'At Risk Wallets', wallets: 'My Wallets', heirs: 'Heirs', 'top-up': 'Top Up', history: 'History', proof: 'Proof' };
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
   $('crumb').textContent = titles[en.target.id];
-}), { rootMargin: '-35% 0px -60% 0px' });
+  section = en.target.id; if (typeof renderTimeline === 'function') renderTimeline();
+}), { rootMargin: '-232px 0px -55% 0px' });
+links.forEach(a => a.addEventListener('click', () => { section = a.getAttribute('href').slice(1); renderTimeline(); }));
+document.querySelectorAll('.side-links a').forEach(a => a.addEventListener('click', () => { section = 'overview'; }));
 Object.keys(titles).forEach(id => io.observe($(id)));
+function atTop() { if (window.scrollY > 40) return; links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#overview')); $('crumb').textContent = 'Overview'; section = 'overview'; if (typeof renderTimeline === 'function') renderTimeline(); }
+addEventListener('scroll', atTop, { passive: true });
+setTimeout(atTop, 50);
 
 
-/* ---------- fuel (demo snapshot of real testnet balances) ---------- */
-const FUEL = {
-  r: { bal: 2.356, cap: 5,    unit: 'lREACT', burn: 0.55,  per: 'hour', amts: [1, 2, 5],
-       name: 'Watcher fuel', to: 'HomingReactive on Reactive Lasna', addr: '0x80c1…8fa7',
-       how: 'Sent with a normal transfer to the contract (it accepts top-ups). Get lREACT by sending Sepolia ETH to the Lasna faucet.' },
-  v: { bal: 0.02,  cap: 0.05, unit: 'ETH',    burn: 0.0006, per: 'return', amts: [0.01, 0.02, 0.05],
-       name: 'Delivery fuel', to: 'the Vault on Ethereum Sepolia', addr: '0xCCDb…f6d4',
-       how: 'Sent with a normal transfer to the vault. It pays the gas when tokens are brought home.' },
+/* ---------- top up: one balance shown as days (demo snapshot of real test balances) ----------
+   Behind the scenes there are still two balances: the watcher on Reactive Lasna (lREACT) and the
+   vault on Sepolia (ETH). The person only sees "days left"; the split lives under "Where the money goes". */
+const LINK = {
+  registry: 'https://sepolia.etherscan.io/address/0xEaFFd84aFEF8EE1fCcA7e066d166BD5Dd7B6B7d6',
+  watcher:  'https://lasna.reactscan.net/address/0x80c1346fcc786077BBef753d560594803fBc8fa7',
+  vault:    'https://sepolia.etherscan.io/address/0xCCDb1aBC0B06e40Ec0162616491c9Ce74488f6d4',
 };
-let fuelKey = 'r', fuelAmt = 0;
-const fmtF = (n, u) => (u === 'ETH' ? n.toFixed(3) : n.toFixed(2));
+const FUEL = {
+  r: { bal: 2.356, perDay: 0.0127, unit: 'lREACT' },   // watching cost per day
+  v: { bal: 0.02,  perReturn: 0.0006, unit: 'ETH' },   // cost of each return home
+};
+/* Sample prices. One payment is split: 80% to the watcher, 20% to the vault. */
+const PLANS = [
+  { k: '1y',  label: '1 year',   days: 365,  eth: 0.02 },
+  { k: '3y',  label: '3 years',  days: 1095, eth: 0.05, best: true },
+  { k: '10y', label: '10 years', days: 3650, eth: 0.15 },
+];
+const DEMO_DAY = 30;           // demo pace: one day passes every 30 seconds
+let plan = PLANS[1], autoTop = false, lastTop = null;
+const daysLeft = () => FUEL.r.bal / FUEL.r.perDay;
+const returnsLeft = () => Math.floor(FUEL.v.bal / FUEL.v.perReturn);
+const dayFmt = (d) => new Date(Date.now() + d * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
 function renderFuel() {
-  let anyLow = false;
-  for (const k of ['r', 'v']) {
-    const f = FUEL[k], pct = Math.min(100, f.bal / f.cap * 100), units = f.bal / f.burn, low = pct < 25;
-    anyLow = anyLow || low;
-    $('tank-' + k).classList.toggle('low', low);
-    $(k + '-bal').innerHTML = fmtF(f.bal, f.unit) + '<small>' + f.unit + '</small>';
-    $(k + '-gauge').style.width = pct + '%';
-    $(k + '-pill').className = 'pill ' + (low ? 'p-warn' : 'p-active');
-    $(k + '-pill').textContent = low ? 'Running low' : 'OK';
-    $(k + '-left').textContent = f.per === 'hour'
-      ? `Lasts about ${units >= 48 ? Math.floor(units / 24) + ' days' : Math.floor(units) + ' hours'} at the demo pace`
-      : `Enough for about ${Math.floor(units)} returns`;
-  }
-  $('fuel-dot').hidden = !anyLow;
+  const d = Math.floor(daysLeft()), low = d < 30;
+  $('tu').classList.toggle('low', low);
+  $('tu-days').innerHTML = d.toLocaleString() + '<small>days</small>';
+  $('k-days').innerHTML = d.toLocaleString() + '<small>days</small>';
+  $('tu-until').textContent = 'Protected until ' + dayFmt(d);
+  $('tu-gauge').style.width = Math.min(100, d / 365 * 100) + '%';
+  $('tu-pill').className = 'pill ' + (low ? 'p-warn' : 'p-active');
+  $('tu-pill').textContent = low ? 'Running low' : 'OK';
+  $('tu-msg').textContent = low ? `Under 30 days left. Top up so watching never stops.` : `Enough for about ${returnsLeft()} returns home.`;
+  $('tu-auto').textContent = autoTop ? `On · up to ${plan.eth} ETH a year` : 'Off';
+  $('tu-last').textContent = lastTop || '—';
+  $('tu-r').textContent = `${FUEL.r.bal.toFixed(2)} ${FUEL.r.unit}`;
+  $('tu-v').textContent = `${FUEL.v.bal.toFixed(3)} ${FUEL.v.unit}`;
+  $('fuel-dot').hidden = !low;
 }
-function openFuel(k) {
-  fuelKey = k; const f = FUEL[k]; fuelAmt = f.amts[1];
-  $('fd-h').textContent = 'Top up ' + f.name.toLowerCase();
-  $('fd-what').innerHTML = `<b>${f.name}</b> goes to ${f.to} <span class="mono">${f.addr}</span>`;
-  $('fd-how').textContent = f.how;
-  renderAmts();
+function openFuel() {
+  renderPlans();
   $('fdrawer').classList.add('show'); $('scrim').classList.add('show'); $('fdrawer').setAttribute('aria-hidden', 'false');
 }
 function closeFuel() { $('fdrawer').classList.remove('show'); $('scrim').classList.remove('show'); $('fdrawer').setAttribute('aria-hidden', 'true'); }
-function renderAmts() {
-  const f = FUEL[fuelKey];
-  $('fd-amts').innerHTML = f.amts.map(a => `<button type="button" data-amt="${a}" aria-pressed="${a === fuelAmt}">${a} ${f.unit}</button>`).join('');
-  const after = f.bal + fuelAmt, units = after / f.burn;
-  $('fd-sum').innerHTML = `After top-up: <b>${fmtF(after, f.unit)} ${f.unit}</b>, ` +
-    (f.per === 'hour' ? `about <b>${units >= 48 ? Math.floor(units / 24) + ' days' : Math.floor(units) + ' hours'}</b> of watching.` : `about <b>${Math.floor(units)} returns</b>.`);
+function renderPlans() {
+  const d = Math.floor(daysLeft());
+  $('fd-plans').innerHTML = PLANS.map(p => `<button type="button" data-plan="${p.k}" aria-pressed="${p === plan}">
+    <span>${p.label}${p.best ? '<em>Best value</em>' : ''}<small>Protected until ${dayFmt(d + p.days)}</small></span><span>${p.eth} ETH</span></button>`).join('');
+  const w = +(plan.eth * 0.8).toFixed(3), v = +(plan.eth * 0.2).toFixed(3);
+  $('fd-split').innerHTML = `<b>${w} ETH</b> keeps Homing watching your wallets<br><span class="mono" style="opacity:.6">to 0x80c1…8fa7</span><br><b>${v} ETH</b> pays for moving tokens home<br><span class="mono" style="opacity:.6">to 0xCCDb…f6d4</span>`;
+  $('fd-auto').checked = autoTop;
+  $('fd-go').textContent = `4 · Sign & pay ${plan.eth} ETH`;
 }
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-topup]'); if (t) return openFuel(t.dataset.topup);
-  const a = e.target.closest('[data-amt]'); if (a) { fuelAmt = +a.dataset.amt; return renderAmts(); }
+  if (e.target.closest('[data-topup]')) return openFuel();
+  const p = e.target.closest('[data-plan]'); if (p) { plan = PLANS.find(x => x.k === p.dataset.plan); return renderPlans(); }
   if (e.target.closest('[data-fclose]') || e.target.id === 'scrim') closeFuel();
 });
+$('fd-auto').addEventListener('change', (e) => { autoTop = e.target.checked; });
+$('tu-copy').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText($('tu-link').textContent).catch(() => {}); toast('Link copied. Send it to a family member.'); });
 $('fdrawer').addEventListener('submit', (e) => {
-  e.preventDefault(); const f = FUEL[fuelKey];
-  f.bal += fuelAmt; closeFuel(); renderFuel();
-  addLog('var(--green)', 'Topped up', `${fuelAmt} ${f.unit} added to ${f.name.toLowerCase()}`); renderLog();
-  toast(`${f.name} topped up with ${fuelAmt} ${f.unit}.`);
+  e.preventDefault();
+  FUEL.r.bal += plan.days * FUEL.r.perDay;
+  FUEL.v.bal += plan.eth * 0.2;
+  lastTop = `${plan.label} · ${clock()}`;
+  closeFuel(); renderFuel();
+  addLog('var(--green)', 'Topped up', `${plan.label} added. Protected until ${dayFmt(daysLeft())}`); renderLog();
+  toast(`Done. Protected until ${dayFmt(daysLeft())}.`);
 });
-setInterval(() => { FUEL.r.bal = Math.max(0, FUEL.r.bal - FUEL.r.burn / 3600); renderFuel(); }, 1000);
+setInterval(() => {
+  FUEL.r.bal = Math.max(0, FUEL.r.bal - FUEL.r.perDay / DEMO_DAY);
+  if (autoTop && daysLeft() < 30) {   // auto top-up kicks in before the 30-day reminder
+    FUEL.r.bal += plan.days * FUEL.r.perDay; FUEL.v.bal += plan.eth * 0.2; lastTop = `${plan.label} · ${clock()} · auto`;
+    addLog('var(--green)', 'Auto top-up', `${plan.label} added by itself`); renderLog();
+  }
+  renderFuel();
+}, 1000);
+
+/* ---------- timeline: follows the section in view ----------
+   Each step names the contract event or call that feeds it (api), linked to that contract,
+   so the front end can swap demo state for on-chain reads step by step. */
+let section = 'overview';
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ACCENT = { orange: ['var(--orange)', 'rgba(240,92,0,.18)'], green: ['var(--green)', 'rgba(30,122,79,.18)'], plum: ['var(--plum)', 'rgba(110,74,158,.18)'] };
+
+function timeline() {
+  const atRisk = wallets.filter(quiet).sort((a, b) => left(a) - left(b));
+  const returned = wallets.reduce((a, w) => a + (w.returned || 0), 0);
+  const mi = inherited ? INHERIT_AFTER : minIdle();
+  if (section === 'at-risk') {
+    const w = atRisk[0] || wallets.filter(x => x.tag === 'Sweepable' && x.bal).sort((a, b) => left(a) - left(b))[0];
+    if (!w) return { title: 'At Risk Wallets', sub: 'Nothing at risk. Every wallet is in use, kept, or already home.', accent: 'green',
+      steps: [{ t: 'All clear', w: 'checked just now', api: 'onActivity', href: LINK.vault, at: 0 }], idle: 1 };
+    const idle = now() - w.lastSeen, T = [0, w.wait / 2, w.wait, w.wait + GRACE];
+    return { title: `At Risk · ${w.name}`, sub: `${w.bal} HMT goes to your main wallet at ${clock(left(w))}. Any transfer from this wallet stops it.`, accent: 'orange', idle,
+      steps: [
+        { t: 'Last used',     w: ago(idle),                       api: 'onActivity', href: LINK.vault,   at: T[0] },
+        { t: 'Reminder sent', w: clock(T[1] - idle),              api: 'react()',    href: LINK.watcher, at: T[1] },
+        { t: 'Last chance',   w: clock(T[2] - idle),              api: 'onSweep',    href: LINK.vault,   at: T[2] },
+        { t: 'Back home',     w: `${clock(T[3] - idle)} · ${w.bal} HMT`, api: 'Swept', href: LINK.vault, at: T[3] },
+      ] };
+  }
+  if (section === 'wallets') {
+    return { title: 'My Wallets · how a wallet joins', sub: `${wallets.length} wallets watched. Last transfer ${ago(minIdle())}.`, accent: 'green', idle: 3,
+      steps: [
+        { t: 'Wallet signs',          w: 'proves it is yours',    api: 'WalletAdded',  href: LINK.registry, at: 0 },
+        { t: 'Allow returns',         w: 'per token, undo anytime', api: 'TokenAllowed', href: LINK.vault,  at: 1 },
+        { t: 'Watching starts',       w: 'Ethereum · Base',        api: 'subscribe',    href: LINK.watcher,  at: 2 },
+        { t: 'Each transfer resets',  w: 'live now',               api: 'onActivity',   href: LINK.vault,    at: 3 },
+      ] };
+  }
+  if (section === 'heirs') {
+    return { title: 'Heirs · when a claim opens', sub: inherited ? `Claimed. ${inherited.toLocaleString()} HMT went to your heir.` : `Any transfer from any wallet sets this back to zero.`, accent: 'plum', idle: mi,
+      steps: [
+        { t: 'Last use, any wallet', w: ago(mi),                                api: 'onActivity',         href: LINK.vault, at: 0 },
+        { t: 'Halfway',              w: inherited ? 'passed' : clock(INHERIT_AFTER / 2 - mi), api: 'react()', href: LINK.watcher, at: INHERIT_AFTER / 2 },
+        { t: 'Claim opens',          w: inherited ? 'opened' : clock(INHERIT_AFTER - mi),     api: 'claim()', href: LINK.vault,   at: INHERIT_AFTER },
+        { t: 'Heir receives',        w: (inherited || claimable()).toLocaleString() + ' HMT', api: 'InheritanceClaimed', href: LINK.vault, at: INHERIT_AFTER + 1 },
+      ] };
+  }
+  if (section === 'top-up') {
+    const d = daysLeft(), low = d < 30;
+    return { title: 'Top Up · your protection ahead', sub: autoTop ? 'Auto top-up is on, so this resets before the first reminder.' : `Reminders by email and Telegram. Runs out on ${dayFmt(d)}.`, accent: low ? 'orange' : 'green',
+      idle: 0, steps: [
+        { t: 'Today',         w: `${Math.floor(d)} days left`,       api: 'balance',  href: LINK.watcher, at: 0 },
+        { t: 'Reminder',      w: d > 30 ? dayFmt(d - 30) : 'sent',     api: null, at: Math.max(0, d - 30) },
+        { t: 'Last reminder', w: d > 7 ? dayFmt(d - 7) : 'sent',       api: null, at: Math.max(0, d - 7) },
+        { t: 'Runs out',      w: dayFmt(d),                           api: 'top up',   href: LINK.watcher, at: d },
+      ].map(s => ({ ...s, doneOverride: s.at === 0 && s.t !== 'Today' })) };
+  }
+  // overview (also used for History and Proof)
+  const k = atRisk.length;
+  return { title: 'Your protection, start to finish', sub: k ? `${k} wallet${k > 1 ? 's' : ''} at risk. See At Risk Wallets.` : 'All wallets safe. Nothing needs you today.', accent: 'orange', idle: null,
+    steps: [
+      { t: 'Wallets signed',  w: `${wallets.length} wallets`,          api: 'WalletAdded', href: LINK.registry, state: 'done' },
+      { t: 'Watching',        w: `last transfer ${ago(minIdle())}`,    api: 'onActivity',  href: LINK.vault,    state: 'done' },
+      { t: 'Reminder',        w: k ? `${k} at risk now` : 'none needed', api: 'react()',   href: LINK.watcher,  state: k ? 'now' : '' },
+      { t: 'Returned home',   w: `${returned} HMT so far`,             api: 'Swept',       href: LINK.vault,    state: returned ? 'done' : '' },
+      { t: 'Heir can claim',  w: inherited ? 'claimed' : `in ${mmss(INHERIT_AFTER - mi)}`, api: 'claim()', href: LINK.vault, state: inherited ? 'done' : '' },
+    ] };
+}
+
+function renderTimeline() {
+  const T = timeline(), [ac, soft] = ACCENT[T.accent];
+  const tl = $('tl'); tl.style.setProperty('--accent', ac); tl.style.setProperty('--accent-soft', soft);
+  $('tl-title').textContent = T.title; $('tl-sub').textContent = T.sub;
+  const st = T.steps;
+  $('tl-track').innerHTML = st.map((s, i) => {
+    let state = s.state || '', fill = 0;
+    if (T.idle != null) {                         // positions come from the timing of each step
+      const nxt = st[i + 1];
+      if (s.doneOverride || T.idle >= s.at) state = 'done';
+      fill = nxt ? clamp((T.idle - s.at) / ((nxt.at - s.at) || 1)) : 0;
+      const isNow = T.idle >= s.at && (!nxt || T.idle < nxt.at);
+      if (isNow) state = 'now';
+    } else if (state === 'done' && st[i + 1] && st[i + 1].state) fill = 1;
+    const api = s.api ? (s.href ? `<a class="api" href="${s.href}" target="_blank" rel="noopener" title="Contract step that feeds this">${esc(s.api)}</a>` : `<span class="api">${esc(s.api)}</span>`) : '';
+    return `<div class="tl-step ${state}"><span class="fill" style="width:calc((100% - 17px) * ${fill})"></span><div class="tl-dot"></div><span class="t">${esc(s.t)}</span><span class="w">${esc(s.w)}</span>${api}</div>`;
+  }).join('');
+}
+setInterval(renderTimeline, 1000);
 
 wallets.forEach((w, i) => prev.set(i, stage(w)));
 if (location.hash === '#app') showApp(true); else document.body.style.overflow = 'hidden';
