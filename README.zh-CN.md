@@ -69,6 +69,31 @@ Reactive Omni Buildathon · 赛道 2（Set It and Forget It）
 
 **已在测试网上跑着：** 钱包登记簿、跨链活动追踪（动态订阅）、过半预警、宽限期、带金库复核的自动归集、继承领取 `claim()`、延迟修改设置，以及 44 个测试（含失败路径、安全回归测试和端到端测试）。
 
+
+### 🔁 一条完整链路，逐步看
+
+最简单的完整路径：源链事件 → `react()` 判断 → 目标链动作。下面三笔都是真实交易（2026-11-27）：
+
+```mermaid
+sequenceDiagram
+    participant W as 主钱包（Sepolia）
+    participant R as HomingReactive（Lasna）
+    participant V as Vault（Sepolia）
+    W->>W: 转出 1 HMT（ERC-20 Transfer 事件）
+    W-->>R: 订阅命中：topic1 = 这个钱包的 Transfer
+    R->>R: react()：是登记过的钱包？过了节流间隔？更新最后活跃时间
+    R->>V: requestCallbackV_1_0 → onActivity(钱包, 最后活跃时间)
+    V->>V: 校验代理和发送者，记下最后活跃时间 → 归集倒计时重置
+```
+
+| # | 链 | 发生了什么 | 交易 | 时间（UTC） |
+| --- | --- | --- | --- | --- |
+| 1 | Ethereum Sepolia | 主钱包转出 1 HMT | [`0x53da5593…358d`](https://sepolia.etherscan.io/tx/0x53da559361c514f3c9a842d0b810bd5900554c1c27be121c4142508b5caf358d) | 13:28:48 |
+| 2 | Reactive Lasna | `react()` 运行并请求回调 | [`0x38b39c50…4fb9`](https://lasna.reactscan.net/tx/0x38b39c50aca3a3649aafe5247de5f358ce56af9c515567b084a5b2e280b44fb9) | 13:28:49 |
+| 3 | Ethereum Sepolia | 回调 `onActivity` 落到 Vault | [`0x5df95bf1…bb0a`](https://sepolia.etherscan.io/tx/0x5df95bf1bcae5d900885b926a79428f6177fa2a7d7c7043467a27efb4cc2bb0a) | 13:29:12 |
+
+全程约 24 秒，大部分是在等 Sepolia 出块。Homing 是赛道 2：计时以分钟（演示）到年（真实使用）为单位，重点不是快，而是一个事件都不漏。
+
 ---
 
 ## ⚡ 为什么用 Reactive
@@ -108,6 +133,16 @@ Reactive Omni Buildathon · 赛道 2（Set It and Forget It）
 - **别人挂不走你的钱包。** 钱包归属以登记簿为准：只有钱包本人签名声明“我属于你”，你才能把它挂到自己名下。在登记簿里移除或改了标签的钱包，金库马上就不再归集，也不会被继承人领走。
 - **改设置要等。** 改归集地址或继承人，要过一段等待期才生效，没人能在最后一刻偷偷换掉。
 - **费用不会失控。** 演示版整个合约最多盯 20 个钱包；定时器跑够次数自己停；活动上报有节流；归集重试有间隔。
+
+---
+
+## 🧯 出问题怎么办
+
+- **Reactive 合约的 lREACT 用完了。** 合约进入欠款，停止响应；什么都不会被搬，代币没有风险。给 `HomingReactive` 转 lREACT 就行（它用 `receive()` 接收普通转账），欠款还清后从下一个事件继续。暂停期间发生的活动不会补发，所以暂停时用过的钱包可能被当成“没动静”。充值后，从还在用的钱包随便转一笔就能重置；提醒和宽限期也会给你时间发现。
+- **Vault 的 Sepolia ETH 用完了。** 回调付不了费，不会送达。给 Vault 转点 ETH，后面的回调就能正常执行。
+- **定时器停了。** Cron 订阅在 `ticksLeft` 用完后会自动取消（防止费用失控）。合约主人调用 `setClock(true, N)` 重新打开。
+- **目标链上回调执行失败。** Vault 对不同意的归集请求从不 revert，只发 `SweepSkipped(wallet, reason)`（0 未配置、1 不可归集、2 时间未到、3 没东西可搬），代币原地不动。单个代币转账失败会被跳过，不影响其他代币。Reactive 要再等一个完整的空闲期才会重新请求归集。
+- **你撤销了授权。** 那个代币就不会被搬（测试 `test_sweepWithRevokedAllowanceSkips`）。
 
 ---
 
@@ -194,6 +229,12 @@ deployments.md                            部署地址记录
 - 每种代币都要单独授权一次。
 - 只支持 Reactive 接入的 EVM 链（不支持比特币、Solana、交易所账户）。这个版本只在 Sepolia 上归集。
 - 只在测试网，没审计，也不是法律意义上的遗嘱。
+
+---
+
+## 🤖 AI 使用说明
+
+我们用 Claude（Anthropic）当编程助手。它起草了 `HomingReactive.sol` 的大部分、部署和演示脚本、测试、README 和网页演示，也审查并修复了 Registry / Vault 的代码。我们这样验证：跑通全部 44 个 Foundry 测试（含失败路径和安全回归）；部署到 Sepolia 和 Lasna，两个演示端到端跑通，每笔交易都在上面列出；每次改合约后重新部署前都逐行看过。产品想法、范围和决定由团队负责。
 
 ---
 
