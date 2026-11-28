@@ -184,6 +184,26 @@
   .proofs a:hover{background:var(--surface-2)}
   footer{padding:0 36px 40px;max-width:1240px;font-size:13px;color:var(--ink-3)}
 
+
+  /* fuel */
+  .tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .tank{padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+  .tank-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .tank-top b{display:block;font-size:17px;font-weight:600}
+  .tank-top span{font-size:14px;color:var(--ink-3)}
+  .tank .big{font-family:var(--display);font-size:clamp(40px,4.4vw,56px);line-height:.95;letter-spacing:.5px}
+  .tank .big small{font-family:var(--font);font-size:15px;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+  .gauge{height:12px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
+  .gauge>i{display:block;height:100%;border-radius:999px;background:var(--green);transition:width .6s ease,background .3s}
+  .tank.low .gauge>i{background:var(--orange)}
+  .tank.low .big{color:var(--orange-ink)}
+  .tank-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-2)}
+  .fuel-note{margin-top:12px;font-size:14px;color:var(--ink-3)}
+  .amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .amts button{min-height:46px;border-radius:999px;border:1px solid rgba(248,243,231,.25);background:transparent;color:var(--cream);font-weight:600;font-size:15px}
+  .amts button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  @media (max-width:820px){.tanks{grid-template-columns:1fr}}
+
   /* drawer */
   .scrim{position:fixed;inset:0;background:rgba(28,28,30,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
   .scrim.show{opacity:1;pointer-events:auto}
@@ -244,6 +264,7 @@
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </defs></svg>
 
@@ -270,6 +291,7 @@
       <a href="#going-quiet"><svg><use href="#i-clock"/></svg>Going quiet<span class="count" id="nav-count"></span></a>
       <a href="#wallets"><svg><use href="#i-wallet"/></svg>My wallets</a>
       <a href="#inheritance"><svg><use href="#i-users"/></svg>Inheritance</a>
+      <a href="#fuel"><svg><use href="#i-fuel"/></svg>Fuel<span class="count" id="fuel-dot" hidden>!</span></a>
       <a href="#activity"><svg><use href="#i-list"/></svg>Activity</a>
       <a href="#how"><svg><use href="#i-chain"/></svg>How it works</a>
     </nav>
@@ -338,6 +360,25 @@
         </div>
       </section>
 
+      <section id="fuel">
+        <div class="sec-head"><div><h3>Fuel</h3><p>Homing runs on two small tanks. If one runs dry, Homing pauses. Your tokens stay safe either way.</p></div></div>
+        <div class="tanks">
+          <div class="card tank" id="tank-r">
+            <div class="tank-top"><div><b>Watcher fuel</b><span>Pays Reactive Network to watch and run the timer</span></div><span class="pill p-active" id="r-pill">OK</span></div>
+            <div class="big" id="r-bal">0<small>lREACT</small></div>
+            <div class="gauge"><i id="r-gauge"></i></div>
+            <div class="tank-foot"><span id="r-left">—</span><button class="btn btn-orange btn-sm" type="button" data-topup="r">Top up</button></div>
+          </div>
+          <div class="card tank" id="tank-v">
+            <div class="tank-top"><div><b>Delivery fuel</b><span>Pays Sepolia gas when the vault moves tokens home</span></div><span class="pill p-active" id="v-pill">OK</span></div>
+            <div class="big" id="v-bal">0<small>ETH</small></div>
+            <div class="gauge"><i id="v-gauge"></i></div>
+            <div class="tank-foot"><span id="v-left">—</span><button class="btn btn-orange btn-sm" type="button" data-topup="v">Top up</button></div>
+          </div>
+        </div>
+        <p class="fuel-note">Topping up is a plain transfer to the contract. Homing can only spend it on running costs, never on your tokens. Testnet tokens are free from the faucet.</p>
+      </section>
+
       <section id="activity">
         <div class="sec-head"><div><h3>Activity</h3><p>Orange hashes are real testnet transactions. Click to check them yourself.</p></div></div>
         <div class="card">
@@ -389,6 +430,18 @@
     <p class="note" style="color:rgba(248,243,231,.5);margin:0">You'll sign twice: once to register, once to let the vault move this wallet's tokens. You can revoke it any time.</p>
   </div>
   <div class="dfoot"><button class="btn btn-orange" type="submit">Sign &amp; add</button></div>
+</form>
+
+<!-- =============== Top-up drawer =============== -->
+<form class="drawer" id="fdrawer" aria-hidden="true" aria-labelledby="fd-h">
+  <div class="dhead"><h3 id="fd-h">Top up</h3><button class="x" type="button" data-fclose aria-label="Close"><svg width="16" height="16"><use href="#i-x"/></svg></button></div>
+  <div class="dbody">
+    <div class="explain" id="fd-what"></div>
+    <fieldset><legend>Amount</legend><div class="amts" id="fd-amts" style="margin-top:8px"></div></fieldset>
+    <div class="explain" id="fd-sum"></div>
+    <p class="note" style="color:rgba(248,243,231,.5);margin:0" id="fd-how"></p>
+  </div>
+  <div class="dfoot"><button class="btn btn-orange" type="submit">Sign &amp; top up</button></div>
 </form>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -501,7 +554,7 @@ function renderLog() {
     <td>${e.href ? `<a class="tx mono" href="${e.href}" target="_blank" rel="noopener">${esc(e.tx)} ↗</a>` : `<span class="mono muted" title="Demo only">${esc(e.tx)} · demo</span>`}</td></tr>`).join('');
 }
 
-function renderAll() { renderKpis(); renderQuiet(); renderWallets(); renderInheritance(); renderLog(); }
+function renderAll() { renderKpis(); renderQuiet(); renderWallets(); renderInheritance(); renderLog(); if (typeof renderFuel === 'function') renderFuel(); }
 
 function tick() {
   let changed = false;
@@ -512,6 +565,7 @@ function tick() {
     if (w.tag === 'Sweepable' && w.bal && now() - w.lastSeen >= w.wait + GRACE) {
       const amt = w.bal; w.returned = (w.returned || 0) + amt; w.bal = 0;
       const m = wallets.find(x => x.tag === 'Main'); if (m) m.bal += amt;
+      if (typeof FUEL !== 'undefined') FUEL.v.bal = Math.max(0, FUEL.v.bal - FUEL.v.burn);
       addLog('var(--blue)', 'Brought home', `${amt} HMT from ${w.name} to the main wallet`);
       toast(`${w.name} is home. ${amt} HMT returned.`); changed = true;
     }
@@ -536,7 +590,7 @@ $('enter').addEventListener('click', () => showApp(true));
 $('to-splash').addEventListener('click', (e) => { e.preventDefault(); showApp(false); });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && $('app').getAttribute('aria-hidden') === 'true') showApp(true);
-  if (e.key === 'Escape') openDrawer(false);
+  if (e.key === 'Escape') { openDrawer(false); if (typeof closeFuel === 'function') closeFuel(); }
 });
 
 /* ---------- interactions ---------- */
@@ -598,13 +652,70 @@ $('drawer').addEventListener('submit', (e) => {
 
 /* sidebar highlight */
 const links = [...document.querySelectorAll('.nav a')];
-const titles = { overview: 'Overview', 'going-quiet': 'Going quiet', wallets: 'My wallets', inheritance: 'Inheritance', activity: 'Activity', how: 'How it works' };
+const titles = { overview: 'Overview', 'going-quiet': 'Going quiet', wallets: 'My wallets', inheritance: 'Inheritance', fuel: 'Fuel', activity: 'Activity', how: 'How it works' };
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
   $('crumb').textContent = titles[en.target.id];
 }), { rootMargin: '-35% 0px -60% 0px' });
 Object.keys(titles).forEach(id => io.observe($(id)));
+
+
+/* ---------- fuel (demo snapshot of real testnet balances) ---------- */
+const FUEL = {
+  r: { bal: 2.356, cap: 5,    unit: 'lREACT', burn: 0.55,  per: 'hour', amts: [1, 2, 5],
+       name: 'Watcher fuel', to: 'HomingReactive on Reactive Lasna', addr: '0x80c1…8fa7',
+       how: 'Sent with a normal transfer to the contract (it accepts top-ups). Get lREACT by sending Sepolia ETH to the Lasna faucet.' },
+  v: { bal: 0.02,  cap: 0.05, unit: 'ETH',    burn: 0.0006, per: 'return', amts: [0.01, 0.02, 0.05],
+       name: 'Delivery fuel', to: 'the Vault on Ethereum Sepolia', addr: '0xCCDb…f6d4',
+       how: 'Sent with a normal transfer to the vault. It pays the gas when tokens are brought home.' },
+};
+let fuelKey = 'r', fuelAmt = 0;
+const fmtF = (n, u) => (u === 'ETH' ? n.toFixed(3) : n.toFixed(2));
+function renderFuel() {
+  let anyLow = false;
+  for (const k of ['r', 'v']) {
+    const f = FUEL[k], pct = Math.min(100, f.bal / f.cap * 100), units = f.bal / f.burn, low = pct < 25;
+    anyLow = anyLow || low;
+    $('tank-' + k).classList.toggle('low', low);
+    $(k + '-bal').innerHTML = fmtF(f.bal, f.unit) + '<small>' + f.unit + '</small>';
+    $(k + '-gauge').style.width = pct + '%';
+    $(k + '-pill').className = 'pill ' + (low ? 'p-warn' : 'p-active');
+    $(k + '-pill').textContent = low ? 'Running low' : 'OK';
+    $(k + '-left').textContent = f.per === 'hour'
+      ? `Lasts about ${units >= 48 ? Math.floor(units / 24) + ' days' : Math.floor(units) + ' hours'} at the demo pace`
+      : `Enough for about ${Math.floor(units)} returns`;
+  }
+  $('fuel-dot').hidden = !anyLow;
+}
+function openFuel(k) {
+  fuelKey = k; const f = FUEL[k]; fuelAmt = f.amts[1];
+  $('fd-h').textContent = 'Top up ' + f.name.toLowerCase();
+  $('fd-what').innerHTML = `<b>${f.name}</b> goes to ${f.to} <span class="mono">${f.addr}</span>`;
+  $('fd-how').textContent = f.how;
+  renderAmts();
+  $('fdrawer').classList.add('show'); $('scrim').classList.add('show'); $('fdrawer').setAttribute('aria-hidden', 'false');
+}
+function closeFuel() { $('fdrawer').classList.remove('show'); $('scrim').classList.remove('show'); $('fdrawer').setAttribute('aria-hidden', 'true'); }
+function renderAmts() {
+  const f = FUEL[fuelKey];
+  $('fd-amts').innerHTML = f.amts.map(a => `<button type="button" data-amt="${a}" aria-pressed="${a === fuelAmt}">${a} ${f.unit}</button>`).join('');
+  const after = f.bal + fuelAmt, units = after / f.burn;
+  $('fd-sum').innerHTML = `After top-up: <b>${fmtF(after, f.unit)} ${f.unit}</b>, ` +
+    (f.per === 'hour' ? `about <b>${units >= 48 ? Math.floor(units / 24) + ' days' : Math.floor(units) + ' hours'}</b> of watching.` : `about <b>${Math.floor(units)} returns</b>.`);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-topup]'); if (t) return openFuel(t.dataset.topup);
+  const a = e.target.closest('[data-amt]'); if (a) { fuelAmt = +a.dataset.amt; return renderAmts(); }
+  if (e.target.closest('[data-fclose]') || e.target.id === 'scrim') closeFuel();
+});
+$('fdrawer').addEventListener('submit', (e) => {
+  e.preventDefault(); const f = FUEL[fuelKey];
+  f.bal += fuelAmt; closeFuel(); renderFuel();
+  addLog('var(--green)', 'Topped up', `${fuelAmt} ${f.unit} added to ${f.name.toLowerCase()}`); renderLog();
+  toast(`${f.name} topped up with ${fuelAmt} ${f.unit}.`);
+});
+setInterval(() => { FUEL.r.bal = Math.max(0, FUEL.r.bal - FUEL.r.burn / 3600); renderFuel(); }, 1000);
 
 wallets.forEach((w, i) => prev.set(i, stage(w)));
 if (location.hash === '#app') showApp(true); else document.body.style.overflow = 'hidden';
