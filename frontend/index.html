@@ -239,6 +239,28 @@
   @media (max-width:980px){.tu{grid-template-columns:1fr}.tu-r{border-left:0;border-top:1px solid var(--line-2)}}
   @media (max-width:820px){.tl{padding-left:18px;padding-right:18px}.side-links{display:none}}
 
+
+  /* permissions */
+  .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .layer{padding:22px 24px;border-left:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px}
+  .layer:first-child{border-left:0}
+  .layer .n{font-family:var(--display);font-size:30px;line-height:1;color:var(--orange)}
+  .layer h4{margin:0;font-size:17px;font-weight:600}
+  .layer .who{font-size:13px;color:var(--ink-3)}
+  .layer .can,.layer .cant{font-size:14.5px;display:flex;gap:8px;align-items:flex-start}
+  .layer .can::before{content:"✓";color:var(--green);font-weight:700}
+  .layer .cant::before{content:"✕";color:#B42318;font-weight:700}
+  .layer.you{background:var(--orange-soft)}
+  .perm-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:14px}
+  .perm-grid h4{margin:0 0 10px;font-size:16px;font-weight:600}
+  .perm-grid .card{padding:20px 22px}
+  .perm-grid ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;color:var(--ink-2)}
+  .perm-grid code{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;padding:1px 5px;color:var(--ink)}
+  .perm-grid table{min-width:0;font-size:14px}
+  .perm-grid td,.perm-grid th{padding:10px 8px}
+  .warn{margin-top:12px;font-size:13.5px;color:var(--orange-ink);background:var(--orange-soft);border-radius:10px;padding:10px 12px}
+  @media (max-width:980px){.layers,.perm-grid{grid-template-columns:1fr}.layer{border-left:0;border-top:1px solid var(--line-2)}.layer:first-child{border-top:0}}
+
   /* drawer */
   .scrim{position:fixed;inset:0;background:rgba(28,28,30,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
   .scrim.show{opacity:1;pointer-events:auto}
@@ -303,6 +325,7 @@
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14 9l2 2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 </defs></svg>
 
@@ -329,6 +352,7 @@
       <a href="#at-risk"><svg><use href="#i-clock"/></svg>At Risk Wallets<span class="count" id="nav-count"></span></a>
       <a href="#wallets"><svg><use href="#i-wallet"/></svg>My Wallets</a>
       <a href="#heirs"><svg><use href="#i-users"/></svg>Heirs</a>
+      <a href="#permissions"><svg><use href="#i-key"/></svg>Permissions</a>
       <a href="#top-up"><svg><use href="#i-fuel"/></svg>Top Up<span class="count" id="fuel-dot" hidden>!</span></a>
     </nav>
     <div class="side-links">
@@ -397,9 +421,46 @@
             <div class="kv">
               <div><span>Heir</span><b class="mono">0xd7D5…d56c</b></div>
               <div><span>Would receive today</span><b id="inh-amt">0 HMT</b></div>
-              <div><span>Changing the heir</span><b>takes 10 min, can be cancelled</b></div>
+              <div><span>Changing the heir</span><b>waits 10 min before it applies</b></div>
             </div>
             <label class="switch">Include cold wallets<input type="checkbox" id="cold-opt" checked></label>
+          </div>
+        </div>
+      </section>
+
+      <section id="permissions">
+        <div class="sec-head"><div><h3>Permissions</h3><p>Your tokens stay in your wallets. The only authority to move them is an approval <b>you</b> sign. Three layers, each with one job.</p></div></div>
+        <div class="card layers">
+          <div class="layer"><span class="n">01</span><h4>Trigger</h4><span class="who">Reactive contract · Lasna</span>
+            <div class="can">Watches transfers and time; sends a “time to move” request</div>
+            <div class="cant">Cannot touch any funds</div></div>
+          <div class="layer"><span class="n">02</span><h4>Execute</h4><span class="who">Vault contract · Sepolia</span>
+            <div class="can">Re-checks the rules itself, then moves tokens</div>
+            <div class="cant">Skips if the rules don't hold; only sends to the address you set; only obeys our Reactive contract</div></div>
+          <div class="layer you"><span class="n">03</span><h4>Authorise</h4><span class="who">You</span>
+            <div class="can">Each wallet signs an approval for each token</div>
+            <div class="cant">Without it, nothing moves. Revoke any time</div></div>
+        </div>
+        <div class="perm-grid">
+          <div class="card">
+            <h4>What you sign</h4>
+            <table><thead><tr><th>Signer</th><th>Transaction</th><th>What it does</th></tr></thead><tbody>
+              <tr><td>Each wallet</td><td><code>register(owner, tag)</code></td><td>Proves the wallet is yours; sets Main, Cold or Auto-return</td></tr>
+              <tr><td>Each wallet</td><td><code>approve(vault, amount)</code></td><td>Lets the vault move this token, up to the amount</td></tr>
+              <tr><td>You</td><td><code>configure(…)</code></td><td>Where returns go, who inherits, how long to wait</td></tr>
+              <tr><td>You</td><td><code>setTokenAllowed(token)</code></td><td>Which tokens may move; others never do</td></tr>
+            </tbody></table>
+            <p class="warn">Demo scripts approve an unlimited amount for convenience. In real use, approve only what you want Homing to manage. One-signature setup for every wallet (EIP-712 + Permit2) is next on the roadmap.</p>
+          </div>
+          <div class="card">
+            <h4>How much, and how to undo it</h4>
+            <ul>
+              <li><b>Sweep</b> moves a wallet's whole balance of a token to <b>your own</b> main wallet, never more than you approved.</li>
+              <li><b>Inheritance</b> hands the right to claim to <b>another person</b>: only your named heir, only after every wallet is silent.</li>
+              <li>Revoke one token: <code>approve(vault, 0)</code> or a tool like Revoke.cash.</li>
+              <li>Keep a wallet still: retag it Cold, or remove it.</li>
+              <li>New heir or return address: waits 10 min (demo) before it applies.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -716,7 +777,7 @@ $('drawer').addEventListener('submit', (e) => {
 
 /* sidebar highlight */
 const links = [...document.querySelectorAll('.nav a')];
-const titles = { overview: 'Overview', 'at-risk': 'At Risk Wallets', wallets: 'My Wallets', heirs: 'Heirs', 'top-up': 'Top Up', history: 'History', proof: 'Proof' };
+const titles = { overview: 'Overview', 'at-risk': 'At Risk Wallets', wallets: 'My Wallets', heirs: 'Heirs', permissions: 'Permissions', 'top-up': 'Top Up', history: 'History', proof: 'Proof' };
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));

@@ -40,6 +40,11 @@ Live demo: [open the web app](https://htmlpreview.github.io/?https://github.com/
 
 ## 📱 How it works
 
+**Two separate features:**
+
+- **Sweep** moves money between **your own** wallets: a wallet left idle too long sends its tokens back to your main wallet. The money stays yours.
+- **Inheritance** hands the right to claim to **another person**: only when every one of your wallets has been silent too long can the heir you named claim.
+
 You register your wallets once. Then Homing escalates step by step — and any activity from any registered wallet resets the clock.
 
 | Situation | What Homing does |
@@ -133,6 +138,43 @@ Shared interface: [`contracts/homing/src/IHoming.sol`](contracts/homing/src/IHom
 - **Nobody can claim your wallet.** Ownership comes from the registry: only the wallet itself can sign "I belong to you", so no one else can link it to their account. A wallet removed or re-tagged in the registry stops being swept at once, and an heir can't claim it.
 - **Delayed changes.** Changing where sweeps go or who the heir is only takes effect after a waiting period, so nobody can swap it at the last minute.
 - **Cost can't run away.** The demo contract watches at most 20 wallets in total, the clock stops itself after a set number of ticks, activity reports are throttled, sweep retries are spaced out.
+
+
+---
+
+## 🔐 Permissions: who can move what, and on whose authority
+
+Your tokens stay in your wallets. The only authority to move them comes from **approvals you sign yourself**. Homing splits the job into three layers:
+
+| Layer | Who | Can | Cannot |
+| --- | --- | --- | --- |
+| 1. Trigger | `HomingReactive` (Reactive Lasna) | Watch transfers and time, and send a "time to move" request | Touch any funds |
+| 2. Execute | `Vault` contract (Sepolia) | Re-check the rules itself, then call `transferFrom` | Move anything if the rules don't hold; send funds anywhere but the address you set; accept requests from anyone but our Reactive contract |
+| 3. Authorise | **You** | Sign an `approve` from each wallet, letting the vault move that token | — without it, nothing moves |
+
+**What you sign**
+
+| Signer | Transaction | Purpose |
+| --- | --- | --- |
+| Each wallet | `WalletRegistry.register(owner, tag)` | Proves "this wallet is yours" and sets its tag: main, cold or sweepable |
+| Each wallet | the token's `approve(vault, amount)` | Lets the vault move that token, up to the amount |
+| Owner | `Vault.configure(sweepTarget, heir, wait, grace, …)` | Where swept tokens go, who inherits, how long to wait |
+| Owner | `Vault.linkWallet(wallet)` | Links a registered wallet to you (checked against the registry) |
+| Owner | `Vault.setTokenAllowed(token, true)` | Chooses which tokens may be moved; anything not on the list is never touched |
+
+**How much**
+
+- A sweep moves the wallet's **whole balance** of that token, never more than your approval. If the approval is too small, nothing moves that time.
+- The demo scripts approve an **unlimited** amount (`max-uint`) for convenience. In real use, approve only what you want Homing to manage.
+- Inheritance: only the named heir can call `claim()`, and only after **every** wallet has been silent past the deadline. The heir can only receive tokens you approved.
+
+**How to revoke**
+
+- One token: sign `approve(vault, 0)` from that wallet, or use a tool like Revoke.cash; the owner can also call `setTokenAllowed(token, false)`.
+- Stop a wallet from being swept: from that wallet, retag it as cold (`setTag`) or remove it from the registry (`remove`).
+- Change heir or sweep target: `requestConfigChange`, then `applyConfigChange` once the waiting period has passed, so nobody can swap it at the last minute.
+
+**Not built yet:** one signature to register and approve every wallet at once (EIP-712 + Permit2). Today each wallet signs separately; see the roadmap.
 
 ---
 
@@ -242,9 +284,9 @@ We used Claude (Anthropic) as a coding assistant. It drafted most of `HomingReac
 
 | Name | Role |
 | --- | --- |
-| **Yilin** ([@sgxy975-bit](https://github.com/sgxy975-bit)) | Project lead · Reactive contract · integration & deployment |
-| **bee** ([@Monay69](https://github.com/Monay69)) | Wallet registry · Vault · tests |
-| **方瑜** ([@yufangyuri](https://github.com/yufangyuri)) | Web app |
+| **Yilin** ([@sgxy975-bit](https://github.com/sgxy975-bit)) | Project lead and product design · `HomingReactive` (Reactive contract) · Vault v2 security fixes and redeploy · deploy and demo scripts · all testnet runs · tests, README and docs · web app integration · Demo Day |
+| **bee** ([@Monay69](https://github.com/Monay69)) | First version of `WalletRegistry` and `Vault`, with their first tests |
+| **方瑜** ([@yufangyuri](https://github.com/yufangyuri)) | Web app design |
 
 ---
 

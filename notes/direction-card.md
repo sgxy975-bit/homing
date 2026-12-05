@@ -22,6 +22,6 @@
 
 | 成员 | GitHub | 分工 |
 | --- | --- | --- |
-| sherlyn | sgxy975-bit | 项目负责人；Reactive 合约、部署与演示脚本、README |
-| bee | Monay69 | WalletRegistry 与 Vault 合约 |
-| 方瑜 | yufangyuri | 前端设计 |
+| Yilin | sgxy975-bit | 项目负责人、产品设计；Reactive 合约、Vault v2 安全修复、部署与演示脚本、测试网运行、文档、网页联调 |
+| bee | Monay69 | WalletRegistry 与 Vault 第一版 |
+| 方瑜 | yufangyuri | 网页设计 |
