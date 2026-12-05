@@ -17,6 +17,8 @@ Reactive Omni Buildathon · Track 2 (Set It and Forget It)
 
 Live demo: [open the web app](https://htmlpreview.github.io/?https://github.com/sgxy975-bit/homing/blob/main/frontend/index.html) · On-chain proof below
 
+🎬 **Demo video (2:28):** [watch](https://github.com/sgxy975-bit/homing/raw/main/assets/homing-demo.mp4)
+
 ---
 
 ## 🎯 The problem

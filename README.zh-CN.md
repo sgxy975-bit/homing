@@ -17,6 +17,8 @@ Reactive Omni Buildathon · 赛道 2（Set It and Forget It）
 
 在线演示：[打开网页](https://htmlpreview.github.io/?https://github.com/sgxy975-bit/homing/blob/main/frontend/index.html) · 链上证据见下文
 
+🎬 **演示视频（2 分 28 秒，英文）：** [观看](https://github.com/sgxy975-bit/homing/raw/main/assets/homing-demo.mp4)
+
 ---
 
 ## 🎯 痛点
